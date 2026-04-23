@@ -7,7 +7,9 @@ def test_health() -> None:
     client = TestClient(app)
     resp = client.get("/api/health")
     assert resp.status_code == 200
-    assert resp.json() == {"status": "ok"}
+    body = resp.json()
+    assert body["status"] == "ok"
+    assert "llm_provider" in body
 
 
 def test_index_served() -> None:
