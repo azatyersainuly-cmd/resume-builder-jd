@@ -9,8 +9,8 @@ from fastapi.responses import Response
 from app.models import GenerateResponse, ResumeData
 from app.services.ats_score import compute_ats_score
 from app.services.docx_export import build_docx
-from app.services.gemini import parse_resume, rewrite_for_jd
 from app.services.jd_keywords import extract_keywords
+from app.services.llm import active_provider, parse_resume, rewrite_for_jd
 from app.services.locked_facts import enforce_locked_facts, extract_locked_facts
 from app.services.pdf_export import build_pdf
 from app.services.resume_parser import extract_text
@@ -21,7 +21,7 @@ router = APIRouter(prefix="/api", tags=["resume"])
 
 @router.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok"}
+    return {"status": "ok", "llm_provider": active_provider()}
 
 
 @router.post("/generate", response_model=GenerateResponse)

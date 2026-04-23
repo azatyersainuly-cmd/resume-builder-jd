@@ -14,6 +14,7 @@ RUN pip install --upgrade pip && pip install \
     "python-docx>=1.1.2" \
     "reportlab>=4.2.5" \
     "google-generativeai>=0.8.3" \
+    "openai>=1.54.0" \
     "pydantic>=2.9.2" \
     "httpx>=0.27.2"
 
