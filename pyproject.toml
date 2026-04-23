@@ -1,0 +1,47 @@
+[project]
+name = "resume-builder-jd"
+version = "0.1.0"
+description = "Fast, free, ATS-optimized resume builder that rewrites a resume for a specific Job Description while preserving names, companies, and dates."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
+    "jinja2>=3.1.4",
+    "pypdf>=5.1.0",
+    "python-docx>=1.1.2",
+    "reportlab>=4.2.5",
+    "google-generativeai>=0.8.3",
+    "pydantic>=2.9.2",
+    "httpx>=0.27.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.0",
+    "mypy>=1.13.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+# B008: FastAPI relies on calls (File(), Form(), Depends()) in argument defaults.
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true
